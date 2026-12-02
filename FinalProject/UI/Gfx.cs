@@ -37,4 +37,34 @@ public static class Gfx
         int mins = Math.Max(0, (int)(DateTime.Now - time.Value).TotalMinutes);
         return mins < 60 ? $"{mins} min" : $"{mins / 60}h {mins % 60}m";
     }
+
+    // same look for every read only grid
+    public static void StyleGrid(DataGridView grid)
+    {
+        grid.AutoGenerateColumns = false;
+        grid.AllowUserToAddRows = false;
+        grid.AllowUserToDeleteRows = false;
+        grid.AllowUserToResizeRows = false;
+        grid.ReadOnly = true;
+        grid.MultiSelect = false;
+        grid.RowHeadersVisible = false;
+        grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        grid.BackgroundColor = Theme.Surface;
+        grid.BorderStyle = BorderStyle.None;
+        grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        grid.GridColor = Theme.Border;
+        grid.EnableHeadersVisualStyles = false;
+        grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+        grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+        grid.ColumnHeadersHeight = 38;
+        grid.ColumnHeadersDefaultCellStyle.BackColor = Theme.Charcoal;
+        grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+        grid.ColumnHeadersDefaultCellStyle.Font = Theme.BodyBold;
+        grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 0, 0);
+        grid.DefaultCellStyle.Font = Theme.Body;
+        grid.DefaultCellStyle.Padding = new Padding(6, 0, 0, 0);
+        grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(253, 236, 228);
+        grid.DefaultCellStyle.SelectionForeColor = Theme.TextDark;
+        grid.RowTemplate.Height = 34;
+    }
 }

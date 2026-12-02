@@ -19,6 +19,8 @@
         {
             headerBar = new FinalProject.UI.HeaderBar();
             tabMain = new TabControl();
+            tabDashboard = new TabPage();
+            tabSales = new TabPage();
             tabMenu = new TabPage();
             tabUsers = new TabPage();
             tabTables = new TabPage();
@@ -49,6 +51,8 @@
             //
             // tabMain
             //
+            tabMain.Controls.Add(tabDashboard);
+            tabMain.Controls.Add(tabSales);
             tabMain.Controls.Add(tabMenu);
             tabMain.Controls.Add(tabUsers);
             tabMain.Controls.Add(tabTables);
@@ -61,6 +65,24 @@
             tabMain.SelectedIndex = 0;
             tabMain.Size = new Size(1184, 697);
             tabMain.TabIndex = 1;
+            //
+            // tabDashboard
+            //
+            tabDashboard.BackColor = Color.FromArgb(250, 247, 242);
+            tabDashboard.Location = new Point(4, 38);
+            tabDashboard.Name = "tabDashboard";
+            tabDashboard.Size = new Size(1176, 655);
+            tabDashboard.TabIndex = 4;
+            tabDashboard.Text = "Dashboard";
+            //
+            // tabSales
+            //
+            tabSales.BackColor = Color.FromArgb(250, 247, 242);
+            tabSales.Location = new Point(4, 38);
+            tabSales.Name = "tabSales";
+            tabSales.Size = new Size(1176, 655);
+            tabSales.TabIndex = 5;
+            tabSales.Text = "Sales history";
             //
             // tabMenu
             //
@@ -224,6 +246,8 @@
 
         private FinalProject.UI.HeaderBar headerBar;
         private TabControl tabMain;
+        private TabPage tabDashboard;
+        private TabPage tabSales;
         private TabPage tabMenu;
         private TabPage tabUsers;
         private TabPage tabTables;

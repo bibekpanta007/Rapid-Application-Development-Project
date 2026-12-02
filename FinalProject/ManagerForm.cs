@@ -9,6 +9,8 @@ public partial class ManagerForm : Form
     private readonly CrudView<MenuItem> _menuView = new();
     private readonly CrudView<User> _userView = new();
     private readonly CrudView<DiningTable> _tableView = new();
+    private readonly DashboardView _dashboard = new();
+    private readonly SalesHistoryView _sales = new();
 
     public ManagerForm()
     {
@@ -27,10 +29,27 @@ public partial class ManagerForm : Form
 
         Theme.StyleButton(btnSaveSettings, ButtonKind.Primary);
 
+        SetupDashboardTabs();
         SetupMenuTab();
         SetupUsersTab();
         SetupTablesTab();
         LoadSettings();
+    }
+
+    // ================= Dashboard + sales history =================
+
+    private void SetupDashboardTabs()
+    {
+        tabDashboard.Controls.Add(_dashboard);
+        tabSales.Controls.Add(_sales);
+
+        // load when the window opens, and again every time the tab is opened
+        Shown += async (s, e) => await _dashboard.LoadAsync();
+        tabMain.SelectedIndexChanged += async (s, e) =>
+        {
+            if (tabMain.SelectedTab == tabDashboard) await _dashboard.LoadAsync();
+            else if (tabMain.SelectedTab == tabSales) await _sales.LoadAsync();
+        };
     }
 
     // ================= Menu =================

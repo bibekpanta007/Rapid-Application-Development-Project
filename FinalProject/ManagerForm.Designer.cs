@@ -211,7 +211,7 @@
             MinimumSize = new Size(1000, 700);
             Name = "ManagerForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Himalayan Grill - Manager";
+            Text = "Servora - Manager";
             WindowState = FormWindowState.Maximized;
             tabMain.ResumeLayout(false);
             tabSettings.ResumeLayout(false);

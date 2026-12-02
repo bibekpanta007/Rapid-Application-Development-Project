@@ -7,7 +7,7 @@
 BEGIN TRANSACTION;
 
 INSERT INTO Settings (Key, Value) VALUES
-  ('RestaurantName', 'Himalayan Grill'),
+  ('RestaurantName', 'Demo Restaurant'),
   ('TaxRate', '0.05'),
   ('TaxLabel', 'GST');
 

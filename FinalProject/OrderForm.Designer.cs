@@ -230,7 +230,7 @@
             MinimumSize = new Size(1100, 720);
             Name = "OrderForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Himalayan Grill - New Order";
+            Text = "Servora - New Order";
             WindowState = FormWindowState.Maximized;
             pnlCart.ResumeLayout(false);
             pnlCart.PerformLayout();

@@ -16,7 +16,8 @@ public partial class LoginForm : Form
         // Branding that comes from code / database
         if (Theme.AppIcon != null) Icon = Theme.AppIcon;
         picLogo.Image = Theme.Logo;
-        lblBrandName.Text = Theme.RestaurantName;
+        lblBrandName.Text = Theme.AppName;
+        lblTagline.Text = Theme.Tagline;
         Theme.StyleButton(btnLogin, ButtonKind.Primary);
     }
 

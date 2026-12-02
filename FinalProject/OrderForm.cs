@@ -24,7 +24,7 @@ public partial class OrderForm : Form
         _table = table;
 
         if (Theme.AppIcon != null) Icon = Theme.AppIcon;
-        Text = $"{Theme.RestaurantName} - Table {table.TableNumber}";
+        Text = $"{Theme.AppName} - Table {table.TableNumber}";
 
         headerBar.Title = $"New order  ·  Table {table.TableNumber}";
         headerBar.UserText = Session.CurrentUser!.FullName;
@@ -118,7 +118,7 @@ public partial class OrderForm : Form
 
         if (!item.IsAvailable)
         {
-            MessageBox.Show($"{item.Name} is sold out today.", Theme.RestaurantName,
+            MessageBox.Show($"{item.Name} is sold out today.", Theme.AppName,
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
@@ -253,7 +253,7 @@ public partial class OrderForm : Form
             CreatedOrderId = OrderRepo.CreateOrder(_table.TableID, Session.CurrentUser!.UserID,
                                                    _cart, txtNotes.Text, _taxRate);
             MessageBox.Show($"Order #{CreatedOrderId} for Table {_table.TableNumber} was sent to the kitchen.",
-                Theme.RestaurantName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Theme.AppName, MessageBoxButtons.OK, MessageBoxIcon.Information);
             DialogResult = DialogResult.OK;
         }
         catch (Exception ex)
@@ -266,7 +266,7 @@ public partial class OrderForm : Form
     private void btnCancel_Click(object sender, EventArgs e)
     {
         if (_cart.Count > 0 &&
-            MessageBox.Show("Discard this order?", Theme.RestaurantName,
+            MessageBox.Show("Discard this order?", Theme.AppName,
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
             return;
 

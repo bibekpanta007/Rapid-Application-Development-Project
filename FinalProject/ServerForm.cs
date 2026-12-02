@@ -12,7 +12,7 @@ public partial class ServerForm : Form
     {
         InitializeComponent();
         if (Theme.AppIcon != null) Icon = Theme.AppIcon;
-        Text = $"{Theme.RestaurantName} - Server";
+        Text = $"{Theme.AppName} - Server";
 
         User user = Session.CurrentUser!;
         headerBar.Title = "Tables";
@@ -121,7 +121,7 @@ public partial class ServerForm : Form
                 var btnClear = new TaskDialogButton("Clear table");
                 var page = new TaskDialogPage
                 {
-                    Caption = Theme.RestaurantName,
+                    Caption = Theme.AppName,
                     Heading = $"Table {t.TableNumber}",
                     Text = "The guests have been served.\n\n" +
                            "Take another order (drinks, dessert), or clear the table once the guests have left?",

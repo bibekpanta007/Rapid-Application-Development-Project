@@ -57,13 +57,13 @@
             //
             // lblBrandName
             //
-            lblBrandName.Font = new Font("Georgia", 22F, FontStyle.Bold);
+            lblBrandName.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
             lblBrandName.ForeColor = Color.White;
             lblBrandName.Location = new Point(0, 280);
             lblBrandName.Name = "lblBrandName";
             lblBrandName.Size = new Size(380, 50);
             lblBrandName.TabIndex = 1;
-            lblBrandName.Text = "Himalayan Grill";
+            lblBrandName.Text = "Servora";
             lblBrandName.TextAlign = ContentAlignment.MiddleCenter;
             //
             // lblTagline
@@ -74,7 +74,7 @@
             lblTagline.Name = "lblTagline";
             lblTagline.Size = new Size(380, 30);
             lblTagline.TabIndex = 2;
-            lblTagline.Text = "Order & Kitchen System";
+            lblTagline.Text = "Restaurant order & kitchen system";
             lblTagline.TextAlign = ContentAlignment.MiddleCenter;
             lblTagline.UseMnemonic = false;
             //
@@ -181,7 +181,7 @@
             MaximizeBox = false;
             Name = "LoginForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Himalayan Grill - Login";
+            Text = "Servora - Login";
             pnlBrand.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
             ResumeLayout(false);

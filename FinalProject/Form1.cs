@@ -11,7 +11,7 @@ public partial class Form1 : Form
     {
         InitializeComponent();
         Theme.ApplyForm(this);
-        Text = Theme.RestaurantName;
+        Text = Theme.AppName;
         ClientSize = new Size(1000, 500);
 
         User user = Session.CurrentUser!;

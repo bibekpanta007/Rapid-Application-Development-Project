@@ -8,7 +8,12 @@ public enum ButtonKind { Primary, Secondary, Ghost, Success, Danger }
 // One place for all colors, fonts and styling so every screen looks the same
 public static class Theme
 {
-    public static string RestaurantName { get; private set; } = "Himalayan Grill";
+    // our product name (same for every restaurant that uses the app)
+    public const string AppName = "Servora";
+    public const string Tagline = "Restaurant order & kitchen system";
+
+    // name of the restaurant using the app, manager can change it in settings
+    public static string RestaurantName { get; private set; } = "Demo Restaurant";
 
     // ---- Brand colors ----
     public static readonly Color Charcoal = Color.FromArgb(31, 36, 58);    // logo navy
@@ -39,7 +44,7 @@ public static class Theme
     public static readonly Font Small = new("Segoe UI", 8.5f);
     public static readonly Font SubHeading = new("Segoe UI Semibold", 12f);
     public static readonly Font Heading = new("Segoe UI Semibold", 16f);
-    public static readonly Font Brand = new("Georgia", 15f, FontStyle.Bold);
+    public static readonly Font Brand = new("Segoe UI", 16f, FontStyle.Bold);
 
     // ---- Logo ----
     private static readonly string AssetsDir = Path.Combine(AppContext.BaseDirectory, "Assets");

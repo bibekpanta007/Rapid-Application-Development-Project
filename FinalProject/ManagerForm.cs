@@ -14,7 +14,7 @@ public partial class ManagerForm : Form
     {
         InitializeComponent();
         if (Theme.AppIcon != null) Icon = Theme.AppIcon;
-        Text = $"{Theme.RestaurantName} - Manager";
+        Text = $"{Theme.AppName} - Manager";
 
         User user = Session.CurrentUser!;
         headerBar.Title = "Manager";
@@ -168,7 +168,7 @@ public partial class ManagerForm : Form
     {
         if (u.IsActive && u.UserID == Session.CurrentUser!.UserID)
         {
-            MessageBox.Show("You can't remove your own account while you're logged in.", Theme.RestaurantName,
+            MessageBox.Show("You can't remove your own account while you're logged in.", Theme.AppName,
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
@@ -231,7 +231,7 @@ public partial class ManagerForm : Form
         if (t.IsActive && (t.Status == "Occupied" || ManagerRepo.TableHasOpenOrder(t.TableID)))
         {
             MessageBox.Show($"Table {t.TableNumber} has guests or an open order. Clear it first.",
-                Theme.RestaurantName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Theme.AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
 
@@ -295,7 +295,7 @@ public partial class ManagerForm : Form
     // ================= Helpers =================
 
     private bool Confirm(string message) =>
-        MessageBox.Show(message, Theme.RestaurantName, MessageBoxButtons.YesNo,
+        MessageBox.Show(message, Theme.AppName, MessageBoxButtons.YesNo,
             MessageBoxIcon.Question) == DialogResult.Yes;
 
     private void Try(Action action)

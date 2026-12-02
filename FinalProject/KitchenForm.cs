@@ -14,7 +14,7 @@ public partial class KitchenForm : Form
     {
         InitializeComponent();
         if (Theme.AppIcon != null) Icon = Theme.AppIcon;
-        Text = $"{Theme.RestaurantName} - Kitchen";
+        Text = $"{Theme.AppName} - Kitchen";
 
         User user = Session.CurrentUser!;
         headerBar.Title = "Kitchen";

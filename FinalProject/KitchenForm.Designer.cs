@@ -103,7 +103,7 @@
             MinimumSize = new Size(1000, 700);
             Name = "KitchenForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Himalayan Grill - Kitchen";
+            Text = "Servora - Kitchen";
             WindowState = FormWindowState.Maximized;
             pnlTop.ResumeLayout(false);
             pnlTop.PerformLayout();

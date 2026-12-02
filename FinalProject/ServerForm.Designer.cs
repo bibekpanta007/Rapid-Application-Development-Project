@@ -103,7 +103,7 @@
             MinimumSize = new Size(1000, 700);
             Name = "ServerForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Himalayan Grill - Server";
+            Text = "Servora - Server";
             WindowState = FormWindowState.Maximized;
             pnlTop.ResumeLayout(false);
             pnlTop.PerformLayout();

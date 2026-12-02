@@ -53,10 +53,10 @@ public class HeaderBar : Panel
         g.SmoothingMode = SmoothingMode.AntiAlias;
         g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
 
-        // Logo + restaurant name
-        Theme.DrawLogo(g, new Rectangle(12, 6, 52, 52));
-        Size nameSize = TextRenderer.MeasureText(Theme.RestaurantName, Theme.Brand, Size.Empty, Flags);
-        TextRenderer.DrawText(g, Theme.RestaurantName, Theme.Brand,
+        // logo + app name
+        Theme.DrawLogo(g, new Rectangle(14, 12, 40, 40));
+        Size nameSize = TextRenderer.MeasureText(Theme.AppName, Theme.Brand, Size.Empty, Flags);
+        TextRenderer.DrawText(g, Theme.AppName, Theme.Brand,
             new Point(72, (Height - nameSize.Height) / 2), Color.White, Flags);
 
         // Divider + screen title (e.g. "Kitchen")
@@ -71,12 +71,13 @@ public class HeaderBar : Panel
                 new Point(x, (Height - titleSize.Height) / 2), Theme.Saffron, Flags);
         }
 
-        // Logged-in user on the right
+        // restaurant name + logged in user on the right
         if (!string.IsNullOrEmpty(UserText))
         {
+            string rightText = Theme.RestaurantName + "   |   " + UserText;
             int right = _logout.Visible ? _logout.Left - 16 : Width - 16;
-            Size userSize = TextRenderer.MeasureText(UserText, Theme.Body, Size.Empty, Flags);
-            TextRenderer.DrawText(g, UserText, Theme.Body,
+            Size userSize = TextRenderer.MeasureText(rightText, Theme.Body, Size.Empty, Flags);
+            TextRenderer.DrawText(g, rightText, Theme.Body,
                 new Point(right - userSize.Width, (Height - userSize.Height) / 2),
                 Color.FromArgb(210, 214, 228), Flags);
         }

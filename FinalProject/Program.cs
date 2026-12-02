@@ -30,11 +30,12 @@ internal static class Program
 
             Session.CurrentUser = login.LoggedInUser;
 
-            // Each role gets its own screen (Manager comes in Step 8)
+            // Each role gets its own screen
             using Form main = Session.CurrentUser!.Role switch
             {
                 "Server" => new ServerForm(),
                 "Cook" => new KitchenForm(),
+                "Manager" => new ManagerForm(),
                 _ => new Form1()
             };
 

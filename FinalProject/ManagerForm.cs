@@ -34,6 +34,7 @@ public partial class ManagerForm : Form
         SetupUsersTab();
         SetupTablesTab();
         LoadSettings();
+        Theme.StyleButton(btnResetData, ButtonKind.Danger);
     }
 
     // ================= Dashboard + sales history =================
@@ -331,4 +332,34 @@ public partial class ManagerForm : Form
     }
 
     private static string? NullIfEmpty(string s) => string.IsNullOrWhiteSpace(s) ? null : s;
+
+    private void button1_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void btnResetData_Click(object sender, EventArgs e)
+    {
+        // ask first, this deletes everything
+        var answer = MessageBox.Show(
+            "This deletes all orders and changes and loads the sample data again.\n\nContinue?",
+            Theme.AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+        if (answer != DialogResult.Yes) return;
+
+        try
+        {
+            Db.Reset();   // deletes restaurant.db and builds it again
+            MessageBox.Show("Done! You'll be logged out now.", Theme.AppName,
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            // log out so every screen loads the fresh data
+            DialogResult = DialogResult.Retry;
+            Close();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Could not reset:\n\n" + ex.Message, "Error",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
 }

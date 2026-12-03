@@ -102,7 +102,7 @@ public static class OrderRepo
             cmd.Transaction = tx;
             cmd.CommandText = "UPDATE Orders SET Status = $status" +
                 (stampColumn == "" ? "" : $", {stampColumn} = datetime('now', 'localtime')") +
-                " WHERE OrderID = $id";
+                  " WHERE OrderID = $id AND Status NOT IN ('Cancelled', 'Completed')";   // can't change a finished order
             cmd.Parameters.AddWithValue("$status", newStatus);
             cmd.Parameters.AddWithValue("$id", orderId);
             cmd.ExecuteNonQuery();

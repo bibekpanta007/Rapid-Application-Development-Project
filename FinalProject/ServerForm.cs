@@ -173,13 +173,41 @@ public partial class ServerForm : Form
             }
             else
             {
-                // Kitchen is still working: show what was ordered
+                // kitchen has the order: show what was ordered
                 var lines = OrderRepo.GetLines(t.ActiveOrderID.Value);
                 string items = string.Join("\n", lines.Select(l => $"   {l.Quantity} x {l.Name}"));
-                string status = t.ActiveOrderStatus == "Preparing" ? "being prepared" : "waiting for the kitchen";
 
-                MessageBox.Show($"Order #{t.ActiveOrderID} is {status} ({Gfx.Ago(t.ActiveOrderTime)}).\n\n{items}",
-                    $"Table {t.TableNumber}", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (t.ActiveOrderStatus == "NotStarted")
+                {
+                    // kitchen hasn't started yet, so the server can still cancel it
+                    var btnCancelOrder = new TaskDialogButton("Cancel order");
+                    var page = new TaskDialogPage
+                    {
+                        Caption = Theme.AppName,
+                        Heading = $"Table {t.TableNumber}  ·  Order #{t.ActiveOrderID}",
+                        Text = $"Waiting for the kitchen ({Gfx.Ago(t.ActiveOrderTime)}).\n\n{items}",
+                        Icon = TaskDialogIcon.Information,
+                        Buttons = { btnCancelOrder, TaskDialogButton.Close }
+                    };
+
+                    if (TaskDialog.ShowDialog(this, page) == btnCancelOrder)
+                    {
+                        var sure = MessageBox.Show(
+                            $"Cancel order #{t.ActiveOrderID}? The kitchen will not make it.",
+                            "Cancel order", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+                        if (sure == DialogResult.Yes)
+                            OrderRepo.UpdateStatus(t.ActiveOrderID.Value, "Cancelled");
+                    }
+                }
+                else
+                {
+                    // already cooking, too late to cancel
+                    MessageBox.Show(
+                        $"Order #{t.ActiveOrderID} is being prepared ({Gfx.Ago(t.ActiveOrderTime)}).\n\n{items}\n\n" +
+                        "It can't be cancelled because the kitchen already started.",
+                        $"Table {t.TableNumber}", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
             }
         }
         catch (Exception ex)

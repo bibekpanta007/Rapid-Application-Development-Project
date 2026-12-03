@@ -150,31 +150,13 @@ public class SalesHistoryView : UserControl
         }
     }
 
-    // double click an order to see what was in it
+    // double click an order to see its receipt
     private void ShowOrderItems(int rowIndex)
     {
         if (rowIndex < 0 || rowIndex >= _rows.Count) return;
-        SaleRow sale = _rows[rowIndex];
 
-        try
-        {
-            var lines = OrderRepo.GetLines(sale.OrderID);
-            var text = new StringBuilder();
-            foreach (OrderLine l in lines)
-                text.AppendLine($"{l.Quantity} x {l.Name}   ${l.UnitPrice * l.Quantity:0.00}");
-            text.AppendLine();
-            text.AppendLine($"Subtotal  ${sale.Subtotal:0.00}");
-            text.AppendLine($"Tax         ${sale.Tax:0.00}");
-            text.AppendLine($"Total      ${sale.Total:0.00}");
-
-            MessageBox.Show(text.ToString(), $"Order #{sale.OrderID} - Table {sale.TableNumber}",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show("Could not load the order:\n\n" + ex.Message, "Error",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
+        using var receipt = new ReceiptForm(_rows[rowIndex].OrderID);
+        receipt.ShowDialog(this);
     }
 
     // save what's in the grid to a csv file (opens in excel)

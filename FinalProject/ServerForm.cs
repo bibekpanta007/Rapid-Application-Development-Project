@@ -118,15 +118,16 @@ public partial class ServerForm : Form
             {
                 // Food already served, guests still at the table
                 var btnNewOrder = new TaskDialogButton("New order");
+                var btnReceipt = new TaskDialogButton("Receipt");
                 var btnClear = new TaskDialogButton("Clear table");
                 var page = new TaskDialogPage
                 {
                     Caption = Theme.AppName,
                     Heading = $"Table {t.TableNumber}",
                     Text = "The guests have been served.\n\n" +
-                           "Take another order (drinks, dessert), or clear the table once the guests have left?",
+                           "Take another order (drinks, dessert), show the receipt, or clear the table once the guests have left?",
                     Icon = TaskDialogIcon.Information,
-                    Buttons = { btnNewOrder, btnClear, TaskDialogButton.Cancel }
+                    Buttons = { btnNewOrder, btnReceipt, btnClear, TaskDialogButton.Cancel }
                 };
 
                 TaskDialogButton result = TaskDialog.ShowDialog(this, page);
@@ -134,6 +135,19 @@ public partial class ServerForm : Form
                 {
                     using var form = new OrderForm(t);
                     form.ShowDialog(this);
+                }
+                else if (result == btnReceipt)
+                {
+                    int? orderId = ReceiptRepo.LastServedOrder(t.TableID);
+                    if (orderId == null)
+                    {
+                        MessageBox.Show("No served order found for this table.", Theme.AppName);
+                    }
+                    else
+                    {
+                        using var receipt = new ReceiptForm(orderId.Value);
+                        receipt.ShowDialog(this);
+                    }
                 }
                 else if (result == btnClear)
                 {

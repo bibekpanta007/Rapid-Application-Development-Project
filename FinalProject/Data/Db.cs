@@ -4,11 +4,17 @@ namespace FinalProject.Data;
 
 public static class Db
 {
-    // The database file is created next to the .exe (bin\Debug\net10.0-windows\)
-    private static readonly string DbPath =
-        Path.Combine(AppContext.BaseDirectory, "restaurant.db");
+    // the database lives in the user's AppData folder (safe place for app data),
+    // e.g. C:\Users\bibek\AppData\Local\Servora\restaurant.db
+    private static readonly string DataDir = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Servora");
+
+    private static readonly string DbPath = Path.Combine(DataDir, "restaurant.db");
 
     public static string ConnectionString => $"Data Source={DbPath};Foreign Keys=True";
+
+    // shows where the database is (handy for the settings screen or debugging)
+    public static string FilePath => DbPath;
 
     // Opens a connection; always use it with "using" so it closes automatically
     public static SqliteConnection Open()
@@ -21,12 +27,13 @@ public static class Db
     // Creates the database the first time the app runs
     public static void Initialize()
     {
+        Directory.CreateDirectory(DataDir);   // make the Servora folder if it's not there yet
         if (File.Exists(DbPath)) return;
         RunScript("schema.sql");
         RunScript("seed.sql");
     }
 
-    // Runs a .sql file from the Database folder
+    // Runs a .sql file from the Database folder (the .sql files still ship with the app)
     public static void RunScript(string fileName)
     {
         string path = Path.Combine(AppContext.BaseDirectory, "Database", fileName);

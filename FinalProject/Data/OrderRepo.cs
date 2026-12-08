@@ -74,7 +74,13 @@ public static class OrderRepo
         using (var cmd = conn.CreateCommand())
         {
             cmd.Transaction = tx;
-            cmd.CommandText = "UPDATE DiningTables SET Status = 'Occupied' WHERE TableID = $table";
+            // if the table was free, remember when the guests sat down
+            cmd.CommandText = @"UPDATE DiningTables
+                                SET OccupiedSince = CASE WHEN Status = 'Occupied' AND OccupiedSince IS NOT NULL
+                                                         THEN OccupiedSince
+                                                         ELSE datetime('now', 'localtime') END,
+                                    Status = 'Occupied'
+                                WHERE TableID = $table";
             cmd.Parameters.AddWithValue("$table", tableId);
             cmd.ExecuteNonQuery();
         }
@@ -102,20 +108,25 @@ public static class OrderRepo
             cmd.Transaction = tx;
             cmd.CommandText = "UPDATE Orders SET Status = $status" +
                 (stampColumn == "" ? "" : $", {stampColumn} = datetime('now', 'localtime')") +
-                  " WHERE OrderID = $id AND Status NOT IN ('Cancelled', 'Completed')";   // can't change a finished order
+                " WHERE OrderID = $id AND Status NOT IN ('Cancelled', 'Completed')";   // can't change a finished order
             cmd.Parameters.AddWithValue("$status", newStatus);
             cmd.Parameters.AddWithValue("$id", orderId);
             cmd.ExecuteNonQuery();
         }
 
-        // Only a cancelled order frees the table right away.
-        // A served (Completed) order keeps the table Occupied until the server clears it.
+        // a cancelled order frees the table, but only if the guests have no other orders
+        // (if they already ate something, they are still sitting there)
         if (newStatus == "Cancelled")
         {
             using var cmd = conn.CreateCommand();
             cmd.Transaction = tx;
-            cmd.CommandText = @"UPDATE DiningTables SET Status = 'Available'
-                                WHERE TableID = (SELECT TableID FROM Orders WHERE OrderID = $id)";
+            cmd.CommandText = @"UPDATE DiningTables SET Status = 'Available', OccupiedSince = NULL
+                                WHERE TableID = (SELECT TableID FROM Orders WHERE OrderID = $id)
+                                  AND NOT EXISTS (
+                                      SELECT 1 FROM Orders o
+                                      WHERE o.TableID = DiningTables.TableID
+                                        AND o.Status <> 'Cancelled'
+                                        AND o.OrderDate >= DiningTables.OccupiedSince)";
             cmd.Parameters.AddWithValue("$id", orderId);
             cmd.ExecuteNonQuery();
         }

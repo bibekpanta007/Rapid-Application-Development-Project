@@ -138,14 +138,15 @@ public partial class ServerForm : Form
                 }
                 else if (result == btnReceipt)
                 {
-                    int? orderId = ReceiptRepo.LastServedOrder(t.TableID);
-                    if (orderId == null)
+                    // all orders since the guests sat down, on one bill
+                    Receipt? bill = ReceiptRepo.GetTableBill(t.TableID);
+                    if (bill == null)
                     {
                         MessageBox.Show("No served order found for this table.", Theme.AppName);
                     }
                     else
                     {
-                        using var receipt = new ReceiptForm(orderId.Value);
+                        using var receipt = new ReceiptForm(bill);
                         receipt.ShowDialog(this);
                     }
                 }

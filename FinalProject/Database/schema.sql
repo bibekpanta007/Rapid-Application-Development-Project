@@ -80,6 +80,7 @@ CREATE TABLE DiningTables (
     Seats           INTEGER NOT NULL DEFAULT 4 CHECK (Seats > 0),
     Status          TEXT    NOT NULL DEFAULT 'Available'
                     CHECK (Status IN ('Available', 'Occupied', 'Reserved')),
+    OccupiedSince   TEXT,   -- when the current guests sat down (for the receipt)
     IsActive        INTEGER NOT NULL DEFAULT 1 CHECK (IsActive IN (0, 1))
 );
 

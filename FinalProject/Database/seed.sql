@@ -12507,5 +12507,10 @@ INSERT INTO OrderItems (OrderItemID, OrderID, ItemID, Quantity, UnitPrice, Notes
 
 UPDATE DiningTables SET Status = 'Occupied' WHERE TableID IN (1, 2, 3, 5, 6, 9, 10, 13, 16, 17, 18, 19);
 UPDATE DiningTables SET Status = 'Reserved' WHERE TableID IN (4, 7, 8);
+UPDATE DiningTables
+SET OccupiedSince = (SELECT MIN(OrderDate) FROM Orders o
+                     WHERE o.TableID = DiningTables.TableID
+                       AND o.Status IN ('NotStarted', 'Preparing', 'Ready'))
+WHERE Status = 'Occupied';
 
 COMMIT;

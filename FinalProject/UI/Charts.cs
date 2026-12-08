@@ -274,9 +274,10 @@ public class DonutChart : ChartCard
             using (var b = new SolidBrush(s.Color))
                 g.FillEllipse(b, x, y + 4, 12, 12);
             string pct = total == 0 ? "0%" : (100.0 * s.Value / total).ToString("0") + "%";
+            // label, then the number right after it (not at the far right edge)
             TextRenderer.DrawText(g, s.Label, Theme.Body, new Point(x + 20, y), Theme.TextDark, Gfx.Flags);
             TextRenderer.DrawText(g, $"{s.Value}  ({pct})", Theme.BodyBold,
-                new Rectangle(x, y, Width - x - 16, 22), Theme.TextDark, Gfx.Flags | TextFormatFlags.Right);
+                new Point(x + 130, y), Theme.TextDark, Gfx.Flags);
             y += 32;
         }
     }

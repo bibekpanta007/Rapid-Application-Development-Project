@@ -9,6 +9,10 @@ public partial class KitchenForm : Form
     private HashSet<int> _knownOrderIds = new();
     private string _signature = "";
     private bool _firstLoad = true;
+    private bool _soundOn = true;
+
+    // our own bell sound (different from normal windows sounds)
+    private readonly System.Media.SoundPlayer? _bell = LoadBell();
 
     public KitchenForm()
     {
@@ -24,6 +28,10 @@ public partial class KitchenForm : Form
             DialogResult = DialogResult.Retry;   // back to Login
             Close();
         };
+
+        // load the saved sound setting (On by default)
+        _soundOn = SettingsRepo.Get("KitchenSound", "On") == "On";
+        ShowSoundButton();
 
         BuildLegend();
         LoadOrders();
@@ -73,10 +81,10 @@ public partial class KitchenForm : Form
             return;
         }
 
-        // Play a sound when a new order comes in
+        // ring the bell when a new order comes in (only if sound is on)
         var ids = orders.Select(o => o.OrderID).ToHashSet();
-        if (!_firstLoad && ids.Any(id => !_knownOrderIds.Contains(id)))
-            System.Media.SystemSounds.Asterisk.Play();
+        if (_soundOn && !_firstLoad && ids.Any(id => !_knownOrderIds.Contains(id)))
+            PlayNewOrderSound();
         _knownOrderIds = ids;
         _firstLoad = false;
 
@@ -151,11 +159,50 @@ public partial class KitchenForm : Form
         BeginInvoke(new Action(LoadOrders));
     }
 
+    private void btnSound_Click(object sender, EventArgs e)
+    {
+        // flip on/off and save it so the app remembers next time
+        _soundOn = !_soundOn;
+        SettingsRepo.Set("KitchenSound", _soundOn ? "On" : "Off");
+        ShowSoundButton();
+    }
+
+    // update the button text and color
+    private void ShowSoundButton()
+    {
+        btnSound.Text = _soundOn ? "Sound: On" : "Sound: Off";
+        Theme.StyleButton(btnSound, _soundOn ? ButtonKind.Success : ButtonKind.Secondary);
+    }
+
+    // load Assets/neworder.wav once (null if the file is missing)
+    private static System.Media.SoundPlayer? LoadBell()
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, "Assets", "neworder.wav");
+        if (!File.Exists(path)) return null;
+
+        var player = new System.Media.SoundPlayer(path);
+        player.Load();
+        return player;
+    }
+
+    // ring the bell 3 times for a new order, without freezing the screen
+    private async void PlayNewOrderSound()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            if (_bell != null) _bell.Play();
+            else System.Media.SystemSounds.Asterisk.Play();   // backup if the file is missing
+
+            await Task.Delay(1000);
+        }
+    }
+
     private void refreshTimer_Tick(object? sender, EventArgs e) => LoadOrders();
 
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
         refreshTimer.Stop();
+        _bell?.Dispose();   // free the sound file
         base.OnFormClosed(e);
     }
 }

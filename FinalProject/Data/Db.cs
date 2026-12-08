@@ -38,11 +38,12 @@ public static class Db
         cmd.ExecuteNonQuery();
     }
 
-    // Deletes the database so it gets rebuilt next run (handy while developing)
+    // Puts the sample data back.
+    // We don't delete the file, because other windows of the app may have it open.
+    // schema.sql drops and creates all the tables again, then seed.sql fills them.
     public static void Reset()
     {
-        SqliteConnection.ClearAllPools();
-        if (File.Exists(DbPath)) File.Delete(DbPath);
-        Initialize();
+        RunScript("schema.sql");
+        RunScript("seed.sql");
     }
 }

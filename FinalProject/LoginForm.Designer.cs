@@ -31,7 +31,6 @@
             txtPassword = new TextBox();
             btnLogin = new Button();
             lblError = new Label();
-            lblHint = new Label();
             pnlBrand.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
             pnlLogin.SuspendLayout();
@@ -93,7 +92,6 @@
             pnlLogin.Controls.Add(txtPassword);
             pnlLogin.Controls.Add(btnLogin);
             pnlLogin.Controls.Add(lblError);
-            pnlLogin.Controls.Add(lblHint);
             pnlLogin.Location = new Point(440, 45);
             pnlLogin.Name = "pnlLogin";
             pnlLogin.Size = new Size(480, 500);
@@ -191,17 +189,6 @@
             lblError.Size = new Size(470, 40);
             lblError.TabIndex = 14;
             // 
-            // lblHint
-            // 
-            lblHint.AutoSize = true;
-            lblHint.Font = new Font("Segoe UI", 9F);
-            lblHint.ForeColor = Color.Gray;
-            lblHint.Location = new Point(3, 460);
-            lblHint.Name = "lblHint";
-            lblHint.Size = new Size(277, 15);
-            lblHint.TabIndex = 15;
-            lblHint.Text = "Demo: manager / server1 / cook1  -  password 1234";
-            // 
             // LoginForm
             // 
             AcceptButton = btnLogin;
@@ -238,7 +225,6 @@
         private TextBox txtPassword;
         private Button btnLogin;
         private Label lblError;
-        private Label lblHint;
         private CheckBox chkShowPassword;
     }
 }

@@ -35,6 +35,7 @@
             lblThanks = new Label();
             lblPowered = new Label();
             btnClose = new Button();
+            btnPrint = new Button();
             SuspendLayout();
             // 
             // lblRestaurant
@@ -99,12 +100,22 @@
             // 
             // btnClose
             // 
-            btnClose.Location = new Point(20, 590);
+            btnClose.Location = new Point(217, 590);
             btnClose.Name = "btnClose";
-            btnClose.Size = new Size(385, 40);
+            btnClose.Size = new Size(188, 40);
             btnClose.TabIndex = 7;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = true;
+            // 
+            // btnPrint
+            // 
+            btnPrint.Location = new Point(20, 590);
+            btnPrint.Name = "btnPrint";
+            btnPrint.Size = new Size(188, 40);
+            btnPrint.TabIndex = 8;
+            btnPrint.Text = "Print";
+            btnPrint.UseVisualStyleBackColor = true;
+            btnPrint.Click += btnPrint_Click;
             // 
             // ReceiptForm
             // 
@@ -112,6 +123,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             ClientSize = new Size(424, 641);
+            Controls.Add(btnPrint);
             Controls.Add(btnClose);
             Controls.Add(lblPowered);
             Controls.Add(lblThanks);
@@ -137,5 +149,6 @@
         private Label lblThanks;
         private Label lblPowered;
         private Button btnClose;
+        private Button btnPrint;
     }
 }

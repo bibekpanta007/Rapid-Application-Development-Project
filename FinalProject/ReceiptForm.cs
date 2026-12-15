@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Drawing.Printing;
+using System.Text;
 using FinalProject.Data;
 using FinalProject.UI;
 
@@ -48,6 +49,7 @@ public partial class ReceiptForm : Form
     {
         if (Theme.AppIcon != null) Icon = Theme.AppIcon;
         Theme.StyleButton(btnClose, ButtonKind.Secondary);
+        Theme.StyleButton(btnPrint, ButtonKind.Primary);
         btnClose.Click += (s, e) => Close();
 
         lblRestaurant.Text = Theme.RestaurantName;
@@ -99,4 +101,53 @@ public partial class ReceiptForm : Form
     }
 
     private static string Money(decimal value) => "$" + value.ToString("0.00");
+
+    // ---------- printing ----------
+
+    // opens a print preview, the user can print or save as PDF from there
+    private void btnPrint_Click(object sender, EventArgs e)
+    {
+        using var doc = new PrintDocument();
+        doc.DocumentName = Text;
+        doc.PrintPage += PrintReceipt;
+
+        using var preview = new PrintPreviewDialog
+        {
+            Document = doc,
+            Size = new Size(700, 850),
+            StartPosition = FormStartPosition.CenterParent
+        };
+        preview.ShowDialog(this);
+    }
+
+    // draws the receipt on the paper, top to bottom
+    private void PrintReceipt(object? sender, PrintPageEventArgs e)
+    {
+        Graphics g = e.Graphics!;
+        using var titleFont = new Font("Segoe UI Semibold", 16f);
+        using var monoFont = new Font("Consolas", 10f);
+        using var thanksFont = new Font("Segoe UI", 11f, FontStyle.Italic);
+        using var smallFont = new Font("Segoe UI", 8f);
+
+        float x = e.MarginBounds.Left;
+        float y = e.MarginBounds.Top;
+
+        // restaurant name
+        g.DrawString(lblRestaurant.Text, titleFont, Brushes.Black, x, y);
+        y += 40;
+
+        // the same text we show on screen: info, items, totals
+        foreach (string text in new[] { lblInfo.Text, lblItems.Text, lblTotals.Text })
+        {
+            g.DrawString(text, monoFont, Brushes.Black, x, y);
+            y += g.MeasureString(text, monoFont).Height + 8;
+        }
+
+        y += 12;
+        g.DrawString(lblThanks.Text, thanksFont, Brushes.Black, x, y);
+        y += 28;
+        g.DrawString(lblPowered.Text, smallFont, Brushes.Gray, x, y);
+
+        e.HasMorePages = false;   // receipt fits on one page
+    }
 }

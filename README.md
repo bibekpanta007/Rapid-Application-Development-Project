@@ -130,3 +130,19 @@ Some design choices:
 - Yaa Adarkwaa
 
 Instructor: Michael Dorsey
+
+## Use of AI
+
+This project was built with help from Claude (Anthropic), a generative AI tool, from November 3 to December 15, 2026.
+
+Claude was used to:
+- Plan the features and the database design (schema and sample data)
+- Write a large part of the C# code (data classes, screens, dashboard, charts, receipt)
+- Find and fix bugs found during testing
+- Create the Servora logo and the kitchen bell sound
+- Write this README and help plan the presentation
+
+We tested the app, made design decisions, added screens in the Visual Studio Designer, and fixed issues during development.
+
+**Reference:**
+Anthropic. (2026, December 15). *Building Servora: restaurant order and kitchen system for SODV2101* [Generative AI chat]. Claude (Opus 5.5). https://claude.ai/share/e18434d3-2064-4a0b-adfb-5b71358af324
